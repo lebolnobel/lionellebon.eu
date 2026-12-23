@@ -3,7 +3,6 @@ import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { TypeAnimation } from 'react-type-animation';
 
 export const Header = (): React.ReactNode => {
-  // Once typed, the blinking cursor must stop (WCAG 2.2.2): show the plain text
   const [isTyped, setIsTyped] = React.useState(false);
 
   return (
@@ -14,13 +13,13 @@ export const Header = (): React.ReactNode => {
         <figure className="rounded-xl my-8 bg-transparent">
           <img
             id="lionellebon"
+            className="w-48 h-48 rounded-full mx-auto transition-transform hover:scale-125 motion-reduce:transition-none motion-reduce:hover:scale-100"
             src="/assets/img/lionellebon.webp"
-            alt=""
             title="Lionel Lebon"
+            alt=""
             width="512"
             height="512"
             {...{ fetchpriority: 'high' }}
-            className="w-48 h-48 rounded-full mx-auto transition-transform hover:scale-125 motion-reduce:transition-none motion-reduce:hover:scale-100"
           />
 
           <figcaption className="font-medium mt-12">
