@@ -13,7 +13,7 @@ const App = (): React.ReactNode => {
       <main className="text-gray-800 text-lg p-4 md:p-8">
         <section id="about">
           <Title>
-            A <span className="title-emphasis">propos</span>
+            À <span className="title-emphasis">propos</span>
           </Title>
 
           <div className="card">
@@ -98,7 +98,13 @@ const App = (): React.ReactNode => {
 
           <Activity
             tag="Nature"
-            title="Naturaliste/Candidat Guide-Nature"
+            title={
+              <>
+                Naturaliste/
+                <wbr />
+                Candidat Guide-Nature
+              </>
+            }
             content={
               <>
                 <p className="mb-3">

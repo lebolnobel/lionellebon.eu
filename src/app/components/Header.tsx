@@ -3,6 +3,9 @@ import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { TypeAnimation } from 'react-type-animation';
 
 export const Header = (): React.ReactNode => {
+  // Once typed, the blinking cursor must stop (WCAG 2.2.2): show the plain text
+  const [isTyped, setIsTyped] = React.useState(false);
+
   return (
     <header className="relative text-gray-900 antialiased bg-gradient-to-b from-[#dfdfdf] to-[#efefef]">
       <div className="text-lg text-center pt-8 md:pt-16">
@@ -16,7 +19,8 @@ export const Header = (): React.ReactNode => {
             title="Lionel Lebon"
             width="512"
             height="512"
-            className="w-48 h-48 transition-transform transform-growth rounded-full mx-auto hover:scale-125 duration-400 motion-reduce:transition-none motion-reduce:hover:scale-100"
+            {...{ fetchpriority: 'high' }}
+            className="w-48 h-48 rounded-full mx-auto transition-transform hover:scale-125 motion-reduce:transition-none motion-reduce:hover:scale-100"
           />
 
           <figcaption className="font-medium mt-12">
@@ -29,27 +33,45 @@ export const Header = (): React.ReactNode => {
               photographe
             </span>
 
-            <TypeAnimation
-              aria-hidden="true"
-              sequence={[
-                'Lionel Lebon',
-                1000,
-                '@lebolnobel',
-                1000,
-                'Product Owner',
-                1000,
-                'Naturaliste',
-                1000,
-                'Photographe',
-                1000,
-                'Lionel Lebon',
-                1000,
-              ]}
-              wrapper="div"
-              speed={22}
-              repeat={0}
-              className="text-4xl font-extrabold text-slate-900"
-            />
+            {isTyped ? (
+              <div
+                aria-hidden="true"
+                className="text-4xl font-extrabold text-slate-900"
+              >
+                Lionel Lebon
+              </div>
+            ) : (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="hidden motion-reduce:block text-4xl font-extrabold text-slate-900"
+                >
+                  Lionel Lebon
+                </div>
+                <TypeAnimation
+                  aria-hidden="true"
+                  sequence={[
+                    'Lionel Lebon',
+                    1000,
+                    '@lebolnobel',
+                    1000,
+                    'Product Owner',
+                    1000,
+                    'Naturaliste',
+                    1000,
+                    'Photographe',
+                    1000,
+                    'Lionel Lebon',
+                    1000,
+                    () => setIsTyped(true),
+                  ]}
+                  wrapper="div"
+                  speed={22}
+                  repeat={0}
+                  className="motion-reduce:hidden text-4xl font-extrabold text-slate-900"
+                />
+              </>
+            )}
           </figcaption>
         </figure>
 
