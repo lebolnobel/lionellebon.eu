@@ -47,7 +47,7 @@ const App = (): React.ReactNode => {
                   passées ainsi que mes formations sur{' '}
                   <a
                     href="https://www.linkedin.com/in/lionellebon/"
-                    title="github/lebolnobel"
+                    title="LinkedIn/lionellebon"
                     rel="noopener noreferrer"
                   >
                     LinkedIn

@@ -5,7 +5,13 @@ export const Footer = (): React.ReactNode => {
   return (
     <footer className="mt-4 pb-8 px-4 md:px-8 text-center text-sm text-gray-900">
       <p>
-        Fait avec <GoHeart role="presentation" className="inline-flex mb-0.5" />{' '}
+        Fait avec{' '}
+        <GoHeart
+          role="img"
+          aria-hidden={false}
+          aria-label="amour"
+          className="inline-flex mb-0.5"
+        />{' '}
         par{' '}
         <a
           href="https://www.instagram.com/lebolnobel"

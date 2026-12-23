@@ -6,23 +6,31 @@ export const Header = (): React.ReactNode => {
   return (
     <header className="relative text-gray-900 antialiased bg-gradient-to-b from-[#dfdfdf] to-[#efefef]">
       <div className="text-lg text-center pt-8 md:pt-16">
-        <h1 className="hidden">Lionel Lebon</h1>
+        <h1 className="sr-only">Lionel Lebon</h1>
 
         <figure className="rounded-xl my-8 bg-transparent">
           <img
             id="lionellebon"
             src="/assets/img/lionellebon.webp"
-            alt="Lionel Lebon"
+            alt=""
             title="Lionel Lebon"
             width="512"
             height="512"
-            className="w-48 h-48 transition-transform transform-growth rounded-full mx-auto hover:scale-125 duration-400"
+            className="w-48 h-48 transition-transform transform-growth rounded-full mx-auto hover:scale-125 duration-400 motion-reduce:transition-none motion-reduce:hover:scale-100"
           />
 
           <figcaption className="font-medium mt-12">
-            <div className="text-base italic">👋 Bonjour, je suis</div>
+            <div className="text-base italic">
+              <span aria-hidden="true">👋 </span>Bonjour, je suis
+            </div>
+
+            <span className="sr-only">
+              Lionel Lebon, alias @lebolnobel, Product Owner, naturaliste et
+              photographe
+            </span>
 
             <TypeAnimation
+              aria-hidden="true"
               sequence={[
                 'Lionel Lebon',
                 1000,
@@ -46,19 +54,28 @@ export const Header = (): React.ReactNode => {
         </figure>
 
         <div className="text-slate-600 text-center">
-          <div className="flex flex-wrap justify-center gap-x-4">
-            <div>📸 Photographe</div>
-            <div>🌿 Naturaliste</div>
-            <div>🐝 Sensibiliser au monde du vivant</div>
-          </div>
+          <ul className="flex flex-wrap justify-center gap-x-4">
+            <li>
+              <span aria-hidden="true">📸 </span>Photographe
+            </li>
+            <li>
+              <span aria-hidden="true">🌿 </span>Naturaliste
+            </li>
+            <li>
+              <span aria-hidden="true">🐝 </span>Sensibiliser au monde du vivant
+            </li>
+          </ul>
 
           <p>
-            💻 Product Owner <span className="text-base text-slate-500">@</span>{' '}
-            Odoo
+            <span aria-hidden="true">💻 </span>Product Owner{' '}
+            <span className="text-base text-slate-500">@</span> Odoo
           </p>
         </div>
 
-        <div className="flex justify-center gap-4 mt-8">
+        <nav
+          className="flex justify-center gap-4 mt-8"
+          aria-label="Réseaux sociaux et contact"
+        >
           <a
             href="https://instagram.com/lebolnobel"
             rel="noopener noreferrer"
@@ -66,11 +83,7 @@ export const Header = (): React.ReactNode => {
             className="icon-link"
             aria-label="Instagram"
           >
-            <FaInstagram
-              role="presentation"
-              title="Instagram/lebolnobel"
-              size="24"
-            />
+            <FaInstagram size="24" />
           </a>
 
           <a
@@ -78,9 +91,9 @@ export const Header = (): React.ReactNode => {
             rel="noopener noreferrer"
             title="github/lebolnobel"
             className="icon-link"
-            aria-label="Github"
+            aria-label="GitHub"
           >
-            <FaGithub role="presentation" title="GitHub/lebolnobel" size="24" />
+            <FaGithub size="24" />
           </a>
 
           <a
@@ -90,11 +103,7 @@ export const Header = (): React.ReactNode => {
             className="icon-link"
             aria-label="LinkedIn"
           >
-            <FaLinkedin
-              role="presentation"
-              title="LinkedIn/lionellebon"
-              size="24"
-            />
+            <FaLinkedin size="24" />
           </a>
 
           <a
@@ -102,15 +111,11 @@ export const Header = (): React.ReactNode => {
             rel="noopener noreferrer"
             title="Contactez-moi"
             className="icon-link"
-            aria-label="Email"
+            aria-label="Me contacter par e-mail"
           >
-            <FaEnvelope
-              role="presentation"
-              title="Mail/Contactez-moi"
-              size="24"
-            />
+            <FaEnvelope size="24" />
           </a>
-        </div>
+        </nav>
       </div>
     </header>
   );
